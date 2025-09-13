@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import re
 import sys
@@ -53,7 +53,7 @@ log = {
 	'growed': [],
 }
 
-for d, so in list_o.iteritems():
+for d, so in list_o.items():
 	if d not in list_n:
 		log['deleted'].append((d, so))
 	else:
@@ -63,9 +63,9 @@ for d, so in list_o.iteritems():
 		elif sn < so:
 			log['reduced'].append((d, so - sn))
 
-for d, sn in list_n.iteritems():
+for d, sn in list_n.items():
 	if d not in list_o:
 		log['new'].append((d, sn))
 
-for title, ls in log.iteritems():
+for title, ls in log.items():
 	print_log(ls, title)

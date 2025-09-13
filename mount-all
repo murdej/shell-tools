@@ -1,0 +1,27 @@
+#!/bin/bash
+
+mkdir -p /media/tmp
+hdds=$(lsblk -rno NAME,FSTYPE,MOUNTPOINT | grep -v '^loop\|^sr\|^ram' | grep -vE '\[SWAP\]|\/boot|\/$' | awk '$3=="" {print "/dev/"$1}')
+if [ -z "$hdds" ]; then
+    echo "No disks."
+    exit 0
+fi
+
+for hdd in $hdds; do
+    hdd_name=$(basename "$hdd")
+    mount_point="/media/tmp/$hdd_name"
+
+    echo "Found disk: $hdd. Mount to $mount_point"
+
+    mkdir -p "$mount_point"
+
+    mount -o ro "$hdd" "$mount_point"
+
+    if [ $? -eq 0 ]; then
+        echo "$hdd mounted."
+    else
+        echo "Mount failed $hdd."
+    fi
+done
+
+echo "Done."
